@@ -1,0 +1,14 @@
+test_cap_boundaries_and_no_feasible_plan (test_decision_agent.DecisionAgentTest.test_cap_boundaries_and_no_feasible_plan) ... ok
+test_constraint_can_rescue_a_globally_dominated_plan (test_decision_agent.DecisionAgentTest.test_constraint_can_rescue_a_globally_dominated_plan) ... ok
+test_independent_simulation_seed (test_decision_agent.DecisionAgentTest.test_independent_simulation_seed) ... ok
+test_invalid_policy_and_limits_are_rejected (test_decision_agent.DecisionAgentTest.test_invalid_policy_and_limits_are_rejected) ... ok
+test_priorities_reuse_feasibility_and_rank_by_policy (test_decision_agent.DecisionAgentTest.test_priorities_reuse_feasibility_and_rank_by_policy) ... ok
+test_scenario_recommendations_pass_every_gate (test_decision_agent.DecisionAgentTest.test_scenario_recommendations_pass_every_gate) ... ok
+test_all_directions_against_oracle (test_engine.ParetoTests.test_all_directions_against_oracle) ... ok
+test_input_edges (test_engine.ParetoTests.test_input_edges) ... ok
+test_ties_and_duplicates (test_engine.ParetoTests.test_ties_and_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.444s
+
+OK

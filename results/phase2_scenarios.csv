@@ -1,0 +1,5 @@
+name,reason,budget,max_float_shift,max_float_total,overtime_cap,census_increase,acuity_probability,absence_probability,rule,candidate_id,staffing_cost,coverage_pct,day_coverage,night_coverage,float_rn_shifts,overtime_hours
+Current planning case,Fiscal discipline and staffing protections.,125000,2,14,204,0,0.35000000,0.05000000,balanced,P073,117480.00000000,64.71428571,65.64285714,63.78571429,8,132
+Budget cut,Tighter cost authority and stricter overtime approval.,116000,2,8,168,0,0.35000000,0.05000000,cost,P001,106920.00000000,54.39285714,52.92857143,55.85714286,0,132
+Demand surge,"Higher census, acuity and absences with temporary budget headroom.",140000,2,22,204,2,0.50000000,0.08000000,coverage,P090,139200.00000000,60.00000000,60.50000000,59.50000000,22,168
+Float shortage,Competing units limit available reserves. Protect the weaker shift group.,125000,1,8,204,0,0.35000000,0.07000000,equity,P068,123960.00000000,65.85714286,64.64285714,67.07142857,8,204

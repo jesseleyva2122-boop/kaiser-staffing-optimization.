@@ -1,0 +1,5 @@
+scenario,scenario_frontier,frontier_rejected,all_feasible,constrained_frontier,recovered,forecast_failures,credentials_failures,rest_hours_failures,budget_failures,floats_failures,overtime_failures
+Current planning case,29,12,60,17,0,0,0,0,12,8,0
+Budget cut,29,22,24,7,0,0,0,0,20,12,12
+Demand surge,37,5,92,32,0,0,0,0,5,0,0
+Float shortage,31,13,60,18,0,0,0,0,13,13,0
