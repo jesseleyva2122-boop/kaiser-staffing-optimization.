@@ -9,7 +9,7 @@ EXPECTED OUTCOMES
 Planned cost is $117,480. The plan covers 64.7% of simulated shifts without unplanned call-ins (day 65.6%, night 63.8%). A separate 300-replication check estimates 62.8% (Monte Carlo interval 61.8%–63.8%). The interval describes simulation precision under these assumptions.
 
 WHY THIS PLAN
-Fiscal discipline and staffing protections. Weight coverage 55%, cost 30%, day/night parity 10%, and overtime 5%. The plan passes forecast coverage, credentials, availability and rest checks. It costs $7,520 less than the $125,000 ceiling. It uses up to 1 of 2 floats per shift, 8 of 14 reservations, and 132 of 204 overtime hours. 40 of 100 plans fail at least one gate.
+Kaiser and Risant reported a 1.4% Q3 2026 operating margin and emphasized efficiency; the March 2026 union announcement emphasized staffing protections. Weight coverage 55%, cost 30%, day/night parity 10%, and overtime 5%. The plan passes forecast coverage, credentials, availability and rest checks. It costs $7,520 less than the $125,000 ceiling. It uses up to 1 of 2 floats per shift, 8 of 14 reservations, and 132 of 204 overtime hours. 40 of 100 plans fail at least one gate.
 
 ALTERNATIVES AND TRADEOFFS
 Runner-up P068 costs $123,960 and covers 69.8% in the selection simulation. The recommendation changes planned cost by $-6,480 and coverage by -5.1 percentage points.

@@ -9,6 +9,6 @@ test_input_edges (test_engine.ParetoTests.test_input_edges) ... ok
 test_ties_and_duplicates (test_engine.ParetoTests.test_ties_and_duplicates) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.444s
+Ran 9 tests in 0.433s
 
 OK

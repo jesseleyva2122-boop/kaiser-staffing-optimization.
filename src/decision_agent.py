@@ -47,7 +47,7 @@ class Scenario:
             raise ValueError(f"Unknown decision rule: {self.rule}")
 
 
-CURRENT = Scenario("Current planning case", "Fiscal discipline and staffing protections.", max_float_total=14)
+CURRENT = Scenario("Current planning case", "Kaiser and Risant reported a 1.4% Q3 2026 operating margin and emphasized efficiency; the March 2026 union announcement emphasized staffing protections.", max_float_total=14)
 SCENARIOS = (
     CURRENT,
     Scenario("Budget cut", "Tighter cost authority and stricter overtime approval.",
@@ -213,8 +213,11 @@ class DecisionAgent:
     def explanation(self, decision):
         s, r = decision.scenario, decision.recommendation
         if r is None:
+            failures = ", ".join(f"{gate}: {int((~decision.audit['pass_' + gate]).sum())}"
+                                 for gate in GATES if not decision.audit["pass_" + gate].all())
             return (f"{s.name}\n\nNo candidate passes all modeled gates. Escalate to staffing leadership "
-                    "to obtain qualified coverage or rebuild the roster. Keep coverage and staffing gates active.\n")
+                    "to obtain qualified coverage or rebuild the roster. Keep coverage and staffing gates active. "
+                    f"Candidate failures by gate (counts can overlap): {failures}.\n")
         ix = int(r.name)
         holdout = self.outcomes(s, seed=2042, draws=300)[ix]
         intervals = 100 * holdout.mean(axis=1)

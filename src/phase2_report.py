@@ -66,7 +66,8 @@ def scenario_plot(root, decisions):
         ax.scatter(r.staffing_cost / 1000, r.coverage_pct, marker=marker, s=120, color=color,
                    edgecolor="white", linewidth=1.2, zorder=5)
         ax.annotate(f"{r.candidate_id}  {r.coverage_pct:.1f}%", (r.staffing_cost / 1000, r.coverage_pct),
-                    xytext=(0, 12), textcoords="offset points", ha="center", fontsize=9,
+                    xytext=(8 if r.staffing_cost < 110_000 else 0, 12), textcoords="offset points",
+                    ha="left" if r.staffing_cost < 110_000 else "center", fontsize=9,
                     fontweight="bold", color=INK)
         ax.set_title(f"{decision.scenario.name}  /  {decision.scenario.rule.title()}", loc="left")
     handles, labels = axes[0, 0].get_legend_handles_labels()
@@ -100,10 +101,12 @@ def architecture_plot(root):
 
 def priorities_plot(root, choices):
     fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
-    for i, row in choices.iterrows():
+    for i, (_, group) in enumerate(choices.groupby("candidate_id", sort=False)):
+        row = group.iloc[0]
+        policies = " + ".join(group.rule.str.title())
         ax.scatter(row.staffing_cost / 1000, row.coverage_pct, marker=MARKERS[i],
-                   color=COLORS[i], edgecolor="white", linewidth=1.2, s=90 if i != 2 else 175,
-                   label=f"{row.rule.title()} · {row.candidate_id}")
+                   color=COLORS[i], edgecolor="white", linewidth=1.2, s=110,
+                   label=f"{policies} · {row.candidate_id}")
     ax.set(xlim=(104, 128), ylim=(50, 73), xlabel="14-day planned cost ($k)",
            ylabel="Shifts covered without call-in (%)")
     ax.grid(alpha=.14)
@@ -173,11 +176,12 @@ def run(root):
     for name, data in (("scenarios", comparison), ("filter_audit", filtering), ("priority_what_if", choices)):
         data.to_csv(root / "results" / f"phase2_{name}.csv", index=False, float_format="%.8f")
     (root / "FINAL_RECOMMENDATION.txt").write_text(agent.explanation(current), encoding="utf-8")
-    architecture_plot(root)
-    constraint_plot(root, current)
-    scenario_plot(root, decisions)
-    priorities_plot(root, choices)
-    executive_plot(root, agent, current)
+    with plt.rc_context(plt.rcParamsDefault):
+        architecture_plot(root)
+        constraint_plot(root, current)
+        scenario_plot(root, decisions)
+        priorities_plot(root, choices)
+        executive_plot(root, agent, current)
     return agent, current, comparison, filtering, choices, stress
 
 

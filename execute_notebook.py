@@ -30,6 +30,12 @@ nbformat.write(nb,path)
 after=hashlib.sha256(csv.read_bytes()).hexdigest()
 if before is not None and before!=after:raise RuntimeError('Candidate CSV changed across rerun')
 manifest=json.loads((ROOT/'results/reproducibility.json').read_text())
+phase2_paths = [ROOT / "FINAL_RECOMMENDATION.txt", *sorted((ROOT / "results").glob("phase2_*.csv")),
+                *sorted((ROOT / "images").glob("phase2_*.png"))]
+if len(phase2_paths) != 9:
+    raise RuntimeError("Unexpected number of Phase 2 outputs")
+manifest["phase2_sha256"] = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                            for p in phase2_paths}
 manifest.update({'fresh_kernel_verified':True,'kernel_type':kernel_type,'stable_candidate_sha256':after,'same_candidate_csv_on_repeat':before==after})
 (ROOT/'results/reproducibility.json').write_text(json.dumps(manifest,indent=2))
 print('Fresh-kernel run passed; candidate CSV unchanged:',after)

@@ -1,5 +1,5 @@
 {
-  "python": "3.12.14",
+  "python": "3.12.16",
   "packages": {
     "numpy": "2.3.5",
     "pandas": "2.2.3",
@@ -13,6 +13,17 @@
   "fresh_kernel_run": "completed all analysis cells",
   "candidate_count": 100,
   "pareto_count": 30,
+  "phase2_sha256": {
+    "FINAL_RECOMMENDATION.txt": "d4460ed9be8226f71f42d743493ae6f2e551ba78178d45e1762286f679dcdd93",
+    "results/phase2_filter_audit.csv": "8c627f317677b2ab2d2fe9c4fdf71497252c14252fc2f170ef1509a6c91fff1e",
+    "results/phase2_priority_what_if.csv": "8938b53404f040a5446b679f5dfeff747c22955eaed9ddcab0310b50cef79c40",
+    "results/phase2_scenarios.csv": "78e270d6703bd17c4cb4f3a67db421e9d29c415fba29f09a99e107121c88351c",
+    "images/phase2_agent_architecture.png": "88434314ae2adc0ef48785989074134b6e816fc1965f3e41d0de279ff2abff99",
+    "images/phase2_constraint_filter.png": "761c5a7ba90c4c6737df0993d21123f0094b152ee37c2a6d94634c71b028169e",
+    "images/phase2_executive_summary.png": "97d819668dc625f3c46e5d03dacebb95878664f6d94a3c310accdb703d26c40d",
+    "images/phase2_priority_what_if.png": "01f2e0296680d460ed9ed6473e4c6bfdc9a4fd514cdd603ab1b31aac4029792e",
+    "images/phase2_scenario_frontiers.png": "9364092f427922217062ac40ae56c3141ebf2bcf11b83d7cbd9a85b198e3c6fc"
+  },
   "fresh_kernel_verified": true,
   "kernel_type": "restarted ipykernel InProcessKernel in a fresh Python process (no sockets)",
   "stable_candidate_sha256": "0326040470d107d64292bda9e6e4c998fc1c9c2d4f7e7b619dfa770a8fd4aa62",
